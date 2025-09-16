@@ -6,7 +6,7 @@
 
 ## ディレクトリ構成
 
-```
+```text
 .kiro/
   ├─ specs/
   │   ├─ requirements.md      # 要件（EARS 準拠）
@@ -19,10 +19,22 @@
   └─ steering/                # プロダクト/技術/構造のステアリング
       ├─ product.md
       ├─ tech.md
-      └─ structure.md
+      ├─ structure.md
+      ├─ branch_rule.md       # ブランチ命名規則
+      └─ logging.md           # ロギングポリシー
 
 .claude/commands/kiro/        # Claude Code で使うコマンド定義
+  ├─ spec-init.md
+  ├─ spec-requirements.md
+  ├─ spec-design.md
+  ├─ spec-tasks.md
+  ├─ sow.md
+  ├─ spec-status.md
+  ├─ spec-impl.md
+  └─ steering.md
+
 CLAUDE.md                      # 運用の補足（SOW・ブランチ命名など）
+README.md                      # このテンプレートの説明
 ```
 
 ---
@@ -30,6 +42,7 @@ CLAUDE.md                      # 運用の補足（SOW・ブランチ命名な�
 ## コマンド（Claude Code のスラッシュコマンド）
 
 > Claude Code のチャット欄で実行します。例: `/kiro:spec-init 認証機能を追加`
+> 実務では最初に `/kiro:steering` を実行して、プロジェクトコンテキストを AI に読み込ませてください。
 
 ### /kiro:spec-init
 機能ディレクトリを初期化します。
@@ -75,9 +88,18 @@ TDD で実装タスクを進めます。
   - 各ブランチ実装ごとの手順・テスト観点・チェックリストを管理
   - `/kiro:sow` で作成し、`/kiro:spec-impl` は SOW のチェックボックスを対象に TDD 実行
 
+- プルリクエスト前に、実装内容を `.kiro/specs/dev_log/` に要約して保存する
+- ブランチ名の基本形は `feature/<n>_<feature>`（詳細は `.kiro/steering/branch_rule.md` を参照）
+- プルリクエスト作成前に、`requirements.md` / `design.md` / `tasks.md` / `SOW` / `spec.json` を最新化する
+- PR は `gh pr create` で作成可能（Claude Code からの自動作成も可）
+- 開発を中断する場合は、`.kiro/specs/next_action.md` に再開時のネクストアクションを明記する
+- 重要な変更後は、`/kiro:steering` を再実行してステアリングを最新化する
+
 ---
 
 ## クイックスタート
+
+> 実務では最初に `/kiro:steering` を実行して、プロジェクトコンテキストを AI に読み込ませてください。
 
 1. 仕様を初期化
 ```text
@@ -154,5 +176,5 @@ TDD で実装タスクを進めます。
 ---
 
 ## 参考
-- 本リポジトリのコマンド定義: `./forme-kiro-style/.claude/commands/kiro/`
-- 運用ルール（特にブランチ命名とSOW作成手順）: `forme-kiro-style/CLAUDE.md` の「フェーズ2: 開発実装」
+- 本リポジトリのコマンド定義: `.claude/commands/kiro/`
+- 運用ルール（特にブランチ命名とSOW作成手順）: `CLAUDE.md` の「フェーズ2: 開発実装」
